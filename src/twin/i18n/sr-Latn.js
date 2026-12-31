@@ -1,0 +1,21 @@
+export default {
+  "card_title": "Mapa uređaja uživo",
+  "empty": "Nema čvorova ili tokova",
+  "active": "Aktivan",
+  "idle": "Miruje",
+  "nodes_short": "čvor.",
+  "flows_short": "tok.",
+  "zoom_in": "Proširi karticu",
+  "zoom_out": "Skupi karticu",
+  "ed_title": "Naslov",
+  "ed_layout": "Raspored",
+  "ed_illustration": "Prikaži ilustraciju",
+  "ed_illustration_theme": "Tema ilustracije",
+  "ed_zoom": "Podrazumevano prošireno",
+  "layout_diagram": "Dijagram",
+  "layout_flows": "Tokovi",
+  "layout_nodes": "Čvorovi",
+  "theme_auto": "Auto (HA tema)",
+  "theme_day": "Dan",
+  "theme_night": "Noć"
+};

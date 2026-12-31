@@ -1,0 +1,21 @@
+export default {
+  "card_title": "Ierīču karte",
+  "empty": "Nav mezglu vai plūsmu",
+  "active": "Aktīvs",
+  "idle": "Gaida",
+  "nodes_short": "mezg.",
+  "flows_short": "plūs.",
+  "zoom_in": "Izvērst kartīti",
+  "zoom_out": "Sakļaut kartīti",
+  "ed_title": "Virsraksts",
+  "ed_layout": "Izkārtojums",
+  "ed_illustration": "Rādīt ilustrāciju",
+  "ed_illustration_theme": "Ilustrācijas tēma",
+  "ed_zoom": "Pēc noklusējuma izvērsta",
+  "layout_diagram": "Diagramma",
+  "layout_flows": "Plūsmas",
+  "layout_nodes": "Mezgli",
+  "theme_auto": "Auto (HA tēma)",
+  "theme_day": "Diena",
+  "theme_night": "Nakts"
+};

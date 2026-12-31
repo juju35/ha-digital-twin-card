@@ -1,0 +1,21 @@
+export default {
+  "card_title": "Live apparaatkaart",
+  "empty": "Geen knooppunten of stromen",
+  "active": "Actief",
+  "idle": "Inactief",
+  "nodes_short": "knoop.",
+  "flows_short": "stromen",
+  "zoom_in": "Kaart uitvouwen",
+  "zoom_out": "Kaart samenvouwen",
+  "ed_title": "Titel",
+  "ed_layout": "Indeling",
+  "ed_illustration": "Illustratie tonen",
+  "ed_illustration_theme": "Illustratiethema",
+  "ed_zoom": "Standaard uitgevouwen",
+  "layout_diagram": "Diagram",
+  "layout_flows": "Stromen",
+  "layout_nodes": "Knooppunten",
+  "theme_auto": "Auto (HA-thema)",
+  "theme_day": "Dag",
+  "theme_night": "Nacht"
+};

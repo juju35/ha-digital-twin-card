@@ -1,0 +1,21 @@
+export default {
+  "card_title": "Χάρτης συσκευών",
+  "empty": "Δεν υπάρχουν κόμβοι ή ροές",
+  "active": "Ενεργό",
+  "idle": "Αδρανές",
+  "nodes_short": "κόμβ.",
+  "flows_short": "ροές",
+  "zoom_in": "Επέκταση κάρτας",
+  "zoom_out": "Σύμπτυξη κάρτας",
+  "ed_title": "Τίτλος",
+  "ed_layout": "Διάταξη",
+  "ed_illustration": "Εμφάνιση εικονογράφησης",
+  "ed_illustration_theme": "Θέμα εικονογράφησης",
+  "ed_zoom": "Ανεπτυγμένη από προεπιλογή",
+  "layout_diagram": "Διάγραμμα",
+  "layout_flows": "Ροές",
+  "layout_nodes": "Κόμβοι",
+  "theme_auto": "Αυτόματο (θέμα HA)",
+  "theme_day": "Ημέρα",
+  "theme_night": "Νύχτα"
+};

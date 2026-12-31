@@ -1,0 +1,21 @@
+export default {
+  "card_title": "Mapa urządzeń na żywo",
+  "empty": "Brak węzłów lub przepływów",
+  "active": "Aktywny",
+  "idle": "Bezczynny",
+  "nodes_short": "węzły",
+  "flows_short": "przepł.",
+  "zoom_in": "Rozwiń kartę",
+  "zoom_out": "Zwiń kartę",
+  "ed_title": "Tytuł",
+  "ed_layout": "Układ",
+  "ed_illustration": "Pokaż ilustrację",
+  "ed_illustration_theme": "Motyw ilustracji",
+  "ed_zoom": "Domyślnie rozwinięta",
+  "layout_diagram": "Diagram",
+  "layout_flows": "Przepływy",
+  "layout_nodes": "Węzły",
+  "theme_auto": "Auto (motyw HA)",
+  "theme_day": "Dzień",
+  "theme_night": "Noc"
+};

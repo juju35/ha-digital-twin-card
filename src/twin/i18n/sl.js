@@ -1,0 +1,21 @@
+export default {
+  "card_title": "Zemljevid naprav",
+  "empty": "Ni vozlišč ali tokov",
+  "active": "Aktiven",
+  "idle": "Nedejaven",
+  "nodes_short": "vozl.",
+  "flows_short": "tok.",
+  "zoom_in": "Razširi kartico",
+  "zoom_out": "Strni kartico",
+  "ed_title": "Naslov",
+  "ed_layout": "Postavitev",
+  "ed_illustration": "Prikaži ilustracijo",
+  "ed_illustration_theme": "Tema ilustracije",
+  "ed_zoom": "Privzeto razširjeno",
+  "layout_diagram": "Diagram",
+  "layout_flows": "Tokovi",
+  "layout_nodes": "Vozlišča",
+  "theme_auto": "Samodejno (HA tema)",
+  "theme_day": "Dan",
+  "theme_night": "Noč"
+};

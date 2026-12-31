@@ -1,0 +1,21 @@
+export default {
+  "card_title": "Live enhetskarta",
+  "empty": "Inga noder eller flöden",
+  "active": "Aktiv",
+  "idle": "Vilande",
+  "nodes_short": "noder",
+  "flows_short": "flöden",
+  "zoom_in": "Expandera kort",
+  "zoom_out": "Minimera kort",
+  "ed_title": "Titel",
+  "ed_layout": "Layout",
+  "ed_illustration": "Visa illustration",
+  "ed_illustration_theme": "Illustrationstema",
+  "ed_zoom": "Expanderad som standard",
+  "layout_diagram": "Diagram",
+  "layout_flows": "Flöden",
+  "layout_nodes": "Noder",
+  "theme_auto": "Auto (HA-tema)",
+  "theme_day": "Dag",
+  "theme_night": "Natt"
+};

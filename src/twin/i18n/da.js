@@ -1,0 +1,21 @@
+export default {
+  "card_title": "Live enhedskort",
+  "empty": "Ingen knuder eller strømme",
+  "active": "Aktiv",
+  "idle": "Inaktiv",
+  "nodes_short": "knud.",
+  "flows_short": "strøm.",
+  "zoom_in": "Udvid kort",
+  "zoom_out": "Skjul kort",
+  "ed_title": "Titel",
+  "ed_layout": "Layout",
+  "ed_illustration": "Vis illustration",
+  "ed_illustration_theme": "Illustrationstema",
+  "ed_zoom": "Udvidet som standard",
+  "layout_diagram": "Diagram",
+  "layout_flows": "Strømme",
+  "layout_nodes": "Knuder",
+  "theme_auto": "Auto (HA-tema)",
+  "theme_day": "Dag",
+  "theme_night": "Nat"
+};

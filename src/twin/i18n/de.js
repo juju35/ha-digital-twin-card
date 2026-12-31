@@ -1,0 +1,21 @@
+export default {
+  "card_title": "Live-Gerätekarte",
+  "empty": "Keine Knoten oder Flüsse",
+  "active": "Aktiv",
+  "idle": "Ruhe",
+  "nodes_short": "Knoten",
+  "flows_short": "Flüsse",
+  "zoom_in": "Karte erweitern",
+  "zoom_out": "Karte einklappen",
+  "ed_title": "Titel",
+  "ed_layout": "Layout",
+  "ed_illustration": "Illustration anzeigen",
+  "ed_illustration_theme": "Illustrations-Thema",
+  "ed_zoom": "Standardmäßig erweitert",
+  "layout_diagram": "Diagramm",
+  "layout_flows": "Flüsse",
+  "layout_nodes": "Knoten",
+  "theme_auto": "Auto (HA-Theme)",
+  "theme_day": "Tag",
+  "theme_night": "Nacht"
+};

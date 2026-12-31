@@ -1,0 +1,21 @@
+export default {
+  "card_title": "Živá mapa zariadení",
+  "empty": "Žiadne uzly ani toky",
+  "active": "Aktívny",
+  "idle": "Nečinný",
+  "nodes_short": "uzly",
+  "flows_short": "toky",
+  "zoom_in": "Rozbaliť kartu",
+  "zoom_out": "Zbaliť kartu",
+  "ed_title": "Názov",
+  "ed_layout": "Rozloženie",
+  "ed_illustration": "Zobraziť ilustráciu",
+  "ed_illustration_theme": "Téma ilustrácie",
+  "ed_zoom": "Predvolene rozbalená",
+  "layout_diagram": "Diagram",
+  "layout_flows": "Toky",
+  "layout_nodes": "Uzly",
+  "theme_auto": "Auto (HA téma)",
+  "theme_day": "Deň",
+  "theme_night": "Noc"
+};

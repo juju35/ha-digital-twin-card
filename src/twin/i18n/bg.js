@@ -1,0 +1,21 @@
+export default {
+  "card_title": "Карта на устройствата",
+  "empty": "Няма възли или потоци",
+  "active": "Активен",
+  "idle": "Неактивен",
+  "nodes_short": "възли",
+  "flows_short": "пот.",
+  "zoom_in": "Разгъни картата",
+  "zoom_out": "Свий картата",
+  "ed_title": "Заглавие",
+  "ed_layout": "Оформление",
+  "ed_illustration": "Покажи илюстрация",
+  "ed_illustration_theme": "Тема на илюстрацията",
+  "ed_zoom": "Разгъната по подразбиране",
+  "layout_diagram": "Диаграма",
+  "layout_flows": "Потоци",
+  "layout_nodes": "Възли",
+  "theme_auto": "Авто (HA тема)",
+  "theme_day": "Ден",
+  "theme_night": "Нощ"
+};
