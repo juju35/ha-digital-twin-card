@@ -32,6 +32,10 @@ Watch commands and state changes travel between devices and automations on a liv
 - **90 px illustrated day/night SVG header** with light/dark theme support
 - **22 languages** with English inline and 21 lazy-loaded translation bundles
 
+## Prerequisites
+
+- Home Assistant 2024.1.0 or newer.
+
 <!-- ha-marketplace:exclude-start -->
 ## Installation
 
@@ -72,6 +76,10 @@ illustration_theme: auto # auto | day | night
 | Diagram | Flows | Nodes | Mini |
 | --- | --- | --- | --- |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-digital-twin-card/main/screenshots/diagram-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-digital-twin-card/main/screenshots/diagram.png" alt="Live Device Map diagram" width="200"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-digital-twin-card/main/screenshots/flows-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-digital-twin-card/main/screenshots/flows.png" alt="Live Device Map flows" width="200"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-digital-twin-card/main/screenshots/nodes-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-digital-twin-card/main/screenshots/nodes.png" alt="Live Device Map nodes" width="200"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-digital-twin-card/main/screenshots/mini-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-digital-twin-card/main/screenshots/mini.png" alt="Live Device Map mini" width="200"></picture> |
+
+## How it works
+
+Nodes bind to Home Assistant entities and highlight active command/state flows on the live SVG diagram. Only configured node entities trigger redraws, preserving scroll position and keeping the same `<ha-card>` element.
 
 ## Development
 
