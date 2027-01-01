@@ -21,20 +21,40 @@ Watch commands and state changes travel between devices and automations on a liv
 
 | Card | Type | What it shows |
 |---|---|---|
-| Live Device Map | `custom:digital-twin-card` | Full card with three layouts: `diagram`, `flows`, `nodes` |
-| Live Device Map Mini | `custom:digital-twin-mini-card` | Compact 90 px illustrated header with expandable zoom button |
+| Digital Twin | `custom:digital-twin-card` | The illustrated header, then one of three layouts: `diagram`, `flows`, `nodes` |
+| Digital Twin Mini | `custom:digital-twin-mini-card` | The header alone; a button unfolds the full card |
 
 ## Features
 
-- **Three layouts**: `diagram`, `flows`, `nodes`
-- **Mini card** (`custom:digital-twin-mini-card`) with expandable `.zoom` toggle
-- **Visual editor** for title, layout, illustration theme, and mini card behavior
-- **90 px illustrated day/night SVG header** with light/dark theme support
-- **22 languages** with English inline and 21 lazy-loaded translation bundles
+- **Live states** from any entity of Home Assistant
+- **Automations lit while they run**, not merely while they are enabled
+- Visual editor for both cards
+- Light and dark themes
+- 22 languages, those of Home Assistant; English is used for the others
+- No external dependency: the scenes and the icons are drawn in SVG
+
+### Digital Twin
+
+- **Diagram (`diagram`)**: The devices and automations you place, and the links between them, lit while they are active.
+- **Links (`flows`)**: Each link, from its source to its target.
+- **Devices (`nodes`)**: Each device with its state.
+
+### Digital Twin Mini
+
+- The same header, alone, 90 px high
+- A detail button that unfolds the full card, and folds it back
+
+## Supported integrations
+
+| Integration | What the cards read |
+|---|---|
+| Any entity | Its state: `on`, `active` or `triggered` lights it |
+| [Automations](https://www.home-assistant.io/docs/automation/) and [scripts](https://www.home-assistant.io/integrations/script/) | Lit while they run |
 
 ## Prerequisites
 
-- Home Assistant 2024.1.0 or newer.
+- Home Assistant 2024.8.0 or newer.
+- Nothing else is required: the devices and their links are written in the options.
 
 <!-- ha-marketplace:exclude-start -->
 ## Installation
@@ -64,36 +84,115 @@ Or manually:
 
 ## Configuration
 
+### Visual editor
+
+Both cards have a visual editor. The options marked **YAML only** below are written in the code editor.
+
+### Minimal
+
 ```yaml
 type: custom:digital-twin-card
-layout: diagram # diagram | flows | nodes
-illustration: true
-illustration_theme: auto # auto | day | night
 ```
+
+### Full example
+
+```yaml
+type: custom:digital-twin-card
+layout: diagram
+nodes:
+  - id: pir
+    name: Porch PIR
+    kind: sensor
+    entity_id: binary_sensor.porch_motion
+    x: 52
+    y: 28
+  - id: rule
+    name: Welcome Rule
+    kind: automation
+    entity_id: automation.welcome
+    x: 162
+    y: 60
+  - id: lamp
+    name: Entry Lamp
+    entity_id: light.entry
+    x: 268
+    y: 28
+flows:
+  - from: pir
+    to: rule
+    kind: trigger
+  - from: rule
+    to: lamp
+    kind: turn_on
+```
+
+### Options reference
+
+| Option | Card | Default | Description |
+|---|---|---|---|
+| `title` | both | `Live Device Map` | Title of the card |
+| `layout` | both | `diagram` | `diagram`, `flows` or `nodes` |
+| `nodes` | both | — | **YAML only.** The devices and automations (see below) |
+| `flows` | both | — | **YAML only.** The links between them (see below) |
+| `illustration` | both | `true` | The illustrated header; `false` for a classic header with a round icon |
+| `illustration_theme` | both | `auto` | `auto` (night with a dark theme, day with a light theme), `day` or `night` |
+| `zoom` | mini | `true` | Detail button at the top right: unfolds the full card and back (`false` removes it) |
+
+### Keys of a device (`nodes`)
+
+| Key | Default | Description |
+|---|---|---|
+| `id` | the entity | Name used by the links |
+| `entity_id` | — | The entity of its state |
+| `name` | that of the entity | Name |
+| `kind` | `device` | Shown as written |
+| `x`, `y` | spread out | Place on the diagram: `x` from 0 to 320, `y` from 0 to 90 |
+| `state` | `idle` | State written by hand, without an entity |
+
+### Keys of a link (`flows`)
+
+| Key | Default | Description |
+|---|---|---|
+| `from`, `to` | — | `id` of the two ends |
+| `kind` | `command` | Shown as written |
+| `active` | Auto | `true` or `false`; without it, lit when one of its ends is |
 
 ## Screenshots
 
-| Diagram | Flows | Nodes | Mini |
-| --- | --- | --- | --- |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-digital-twin-card/main/screenshots/diagram-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-digital-twin-card/main/screenshots/diagram.png" alt="Live Device Map diagram" width="200"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-digital-twin-card/main/screenshots/flows-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-digital-twin-card/main/screenshots/flows.png" alt="Live Device Map flows" width="200"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-digital-twin-card/main/screenshots/nodes-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-digital-twin-card/main/screenshots/nodes.png" alt="Live Device Map nodes" width="200"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-digital-twin-card/main/screenshots/mini-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-digital-twin-card/main/screenshots/mini.png" alt="Live Device Map mini" width="200"></picture> |
+### Digital Twin
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-digital-twin-card/main/screenshots/diagram.png" alt="Digital Twin, diagram, light" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-digital-twin-card/main/screenshots/diagram-dark.png" alt="Digital Twin, diagram, dark" width="380"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-digital-twin-card/main/screenshots/flows.png" alt="Digital Twin, links, light" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-digital-twin-card/main/screenshots/flows-dark.png" alt="Digital Twin, links, dark" width="380"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-digital-twin-card/main/screenshots/nodes.png" alt="Digital Twin, devices, light" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-digital-twin-card/main/screenshots/nodes-dark.png" alt="Digital Twin, devices, dark" width="380"> |
+
+### Digital Twin Mini
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-digital-twin-card/main/screenshots/mini.png" alt="Digital Twin Mini, light" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-digital-twin-card/main/screenshots/mini-dark.png" alt="Digital Twin Mini, dark" width="380"> |
 
 ## How it works
 
-Nodes bind to Home Assistant entities and highlight active command/state flows on the live SVG diagram. Only configured node entities trigger redraws, preserving scroll position and keeping the same `<ha-card>` element.
+The card draws what you describe: it does not discover the links between your devices by itself.
+
+The card is redrawn only when something it shows has changed: the other updates of Home Assistant cost nothing, and the page never scrolls by itself.
 
 ## Development
 
 ```bash
 npm ci
+npm run build
 npm run check
 npm test
 ```
 
-Screenshots are generated automatically by the **Screenshots** workflow via `npm run screenshots`.
+The screenshots are rendered by the **Screenshots** workflow (`npm run screenshots`): do not commit them by hand.
 
 ### Releasing
 
-1. Bump `version` in `package.json` (and `package-lock.json`)
+1. Bump `version` in `package.json` and run `npm install` for `package-lock.json`
 2. Add a `## <version> - <date>` section at the top of [CHANGELOG.md](https://github.com/juju35/ha-digital-twin-card/blob/main/CHANGELOG.md)
 3. Merge to `main`, then run the **Release** workflow by hand (`gh workflow run release.yml`)
 
