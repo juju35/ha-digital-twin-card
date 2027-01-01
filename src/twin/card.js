@@ -98,17 +98,16 @@ export class DigitalTwinCard extends CardBase {
     const sub = `${nodes.length} ${this._t("nodes_short")} · ${activeFlows}/${flows.length} ${this._t("flows_short")}`;
     const pillTxt = activeFlows > 0 ? `${activeFlows} ${this._t("active")}` : this._t("idle");
 
-    const header = `<header class="banner${night ? " night" : ""}${cfg.illustration ? "" : " plain"} tone-${tone}">
-      ${cfg.illustration ? `${twinScene({ night, uid: this._uid, types: deviceTypes(nodes, flows) })}<div class="scrim"></div>` : ""}
-      <div class="head">
+    const look = `banner${night ? " night" : ""}${cfg.illustration ? "" : " plain"} tone-${tone}`;
+    const art = cfg.illustration ? `${twinScene({ night, uid: this._uid, types: deviceTypes(nodes, flows) })}<div class="scrim"></div>` : "";
+    const head = `<div class="head">
         <div class="badge">${svgPath(DT_ICONS.hub)}</div>
         <div class="titles">
           <div class="trow"><span class="name">${esc(title)}</span><span class="pill"><span class="dot"></span>${esc(pillTxt)}</span></div>
           <div class="sub">${esc(sub)}</div>
         </div>
       </div>
-      ${this.mini && cfg.zoom ? zoomButton(this.open, (k) => this._t(k)) : ""}
-    </header>`;
+      ${this.mini && cfg.zoom ? zoomButton(this.open, (k) => this._t(k)) : ""}`;
 
     let body = "";
     if (!this.mini || this.open) {
@@ -121,6 +120,6 @@ export class DigitalTwinCard extends CardBase {
       body = `<div class="body">${inner}</div>`;
     }
 
-    this._fill(`${dark ? "dark" : ""} tone-${tone}`.trim(), `${header}${body}`);
+    this._fill(`${dark ? "dark" : ""} tone-${tone}`.trim(), { look, art, head, body });
   }
 }
