@@ -55,7 +55,7 @@ const drawTwin = ({ night, types }) => {
       const [x, y] = ENDS[i];
       const tile = rect(0.8, 1.2, 22, 22, "#1b2430", 5, 'opacity=".22"') + rect(0, 0, 22, 22, night ? "#25323c" : "#ffffff", 5) +
         rect(0.5, 0.5, 21, 21, colour, 4.6, `fill-opacity=".16" stroke="${colour}" stroke-width="1.2"`);
-      return line(WIRES[i], colour, 1.5, active ? "" : 'stroke-dasharray="2.4 2.4"') + place(366 + i * 32, 12, tile +
+      return line(WIRES[i], colour, 1.5, active ? "" : 'stroke-dasharray="2.4 2.4"') + (active ? line(WIRES[i], colour, 4, 'class="flow" stroke-dasharray="0.1 11.9"') : "") + place(366 + i * 32, 12, tile +
         icon().replaceAll('"#"', `"${colour}"`)) + disc(x, y, 2.6, "#ffffff") + disc(x, y, 1.9, colour);
     })
     .join("");

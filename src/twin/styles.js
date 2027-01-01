@@ -101,4 +101,12 @@ button:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
   .banner .scene { display: none; }
   .grid { grid-template-columns: 1fr; }
 }
+
+/* What moves in the header. « animations: false » stops it too (card-picker.js). */
+/* Drawn by the animation alone: nothing of it shows when the card is still. */
+.scene .flow { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes flow { from { opacity: 1; } to { stroke-dashoffset: 12; opacity: 1; } }
+  .scene .flow { animation: flow 1.5s linear infinite; }
+}
 `;

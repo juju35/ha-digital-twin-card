@@ -1,6 +1,6 @@
 {
   "name": "ha-digital-twin-card",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Home Assistant Lovelace card showing commands and state changes traveling between devices and automations on a live diagram",
   "type": "module",
   "main": "dist/digital-twin-card.js",
