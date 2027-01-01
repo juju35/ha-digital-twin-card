@@ -148,7 +148,7 @@ try {
   }
   // What moves in the header: one GIF per animation.
   const gifs = [
-    ["flows", 1500, MOCK_CFG],
+    ["flows", 4500, MOCK_CFG],
   ];
   // Wide enough for the whole scene: a narrow card hides its left part.
   await page.setViewportSize({ width: 552, height: 800 });

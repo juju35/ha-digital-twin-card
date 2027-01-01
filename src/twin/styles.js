@@ -104,9 +104,18 @@ button:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
 
 /* What moves in the header. « animations: false » stops it too (card-picker.js). */
 /* Drawn by the animation alone: nothing of it shows when the card is still. */
-.scene .flow { opacity: 0; }
+.scene .data { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes flow { from { opacity: 1; } to { stroke-dashoffset: 12; opacity: 1; } }
-  .scene .flow { animation: flow 1.5s linear infinite; }
+  @keyframes wire0 { 0% { transform: translate(396px, 54px); opacity: 1; } 28.2% { transform: translate(396px, 43px); opacity: 1; } 76.9% { transform: translate(377px, 43px); opacity: 1; } 100% { transform: translate(377px, 34px); opacity: 1; } }
+  @keyframes wire1 { 0% { transform: translate(414px, 60px); opacity: 1; } 35.5% { transform: translate(414px, 49px); opacity: 1; } 51.6% { transform: translate(409px, 49px); opacity: 1; } 100% { transform: translate(409px, 34px); opacity: 1; } }
+  @keyframes wire2 { 0% { transform: translate(436px, 60px); opacity: 1; } 45.2% { transform: translate(436px, 46px); opacity: 1; } 61.3% { transform: translate(441px, 46px); opacity: 1; } 100% { transform: translate(441px, 34px); opacity: 1; } }
+  @keyframes wire3 { 0% { transform: translate(454px, 66px); opacity: 1; } 31.4% { transform: translate(454px, 50px); opacity: 1; } 68.6% { transform: translate(473px, 50px); opacity: 1; } 100% { transform: translate(473px, 34px); opacity: 1; } }
+  .scene .data { animation: 4.5s linear infinite; }
+  .scene .on0 { animation-name: wire0; }
+  .scene .on1 { animation-name: wire1; }
+  .scene .on2 { animation-name: wire2; }
+  .scene .on3 { animation-name: wire3; }
+  .scene .d1 { animation-delay: -1.5s; }
+  .scene .d2 { animation-delay: -3s; }
 }
 `;

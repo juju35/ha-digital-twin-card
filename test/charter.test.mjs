@@ -67,5 +67,5 @@ test("the scene is never enlarged: on a wide card, its background goes on to the
 
 test("data only runs along the wires of the devices at work", () => {
   const scene = (state) => twinScene({ night: false, uid: "t1", ...state });
-  assert.equal(scene({ types: [["light", true], ["lock", false]] }).split('class="flow"').length - 1, 1);
+  assert.equal(scene({ types: [["light", true], ["lock", false]] }).split('class="data on0').length - 1, 3);
 });
