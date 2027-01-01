@@ -1,0 +1,21 @@
+export default {
+  "card_title": "Live Device Map",
+  "empty": "No nodes or flows configured",
+  "active": "Active",
+  "idle": "Idle",
+  "nodes_short": "nodes",
+  "flows_short": "flows",
+  "zoom_in": "Show the full card",
+  "zoom_out": "Back to the compact view",
+  "ed_title": "Title",
+  "ed_layout": "Layout",
+  "ed_illustration": "Show illustration",
+  "ed_illustration_theme": "Illustration theme",
+  "ed_zoom": "Detail button",
+  "layout_diagram": "Diagram",
+  "layout_flows": "Flows",
+  "layout_nodes": "Nodes",
+  "theme_auto": "Auto (HA theme)",
+  "theme_day": "Day",
+  "theme_night": "Night"
+};

@@ -1,0 +1,21 @@
+export default {
+  "card_title": "Mapa de dispositivos",
+  "empty": "Sem nós ou fluxos",
+  "active": "Ativo",
+  "idle": "Inativo",
+  "nodes_short": "nós",
+  "flows_short": "fluxos",
+  "zoom_in": "Mostrar cartão completo",
+  "zoom_out": "Voltar à vista compacta",
+  "ed_title": "Título",
+  "ed_layout": "Esquema",
+  "ed_illustration": "Mostrar ilustração",
+  "ed_illustration_theme": "Tema da ilustração",
+  "ed_zoom": "Botão de detalhes",
+  "layout_diagram": "Diagrama",
+  "layout_flows": "Fluxos",
+  "layout_nodes": "Nós",
+  "theme_auto": "Auto (tema HA)",
+  "theme_day": "Dia",
+  "theme_night": "Noite"
+};

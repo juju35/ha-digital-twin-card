@@ -1,0 +1,21 @@
+export default {
+  "card_title": "Élő eszköztérkép",
+  "empty": "Nincs csomópont vagy folyamat",
+  "active": "Aktív",
+  "idle": "Tétlen",
+  "nodes_short": "csom.",
+  "flows_short": "foly.",
+  "zoom_in": "Teljes kártya megjelenítése",
+  "zoom_out": "Vissza a kompakt nézethez",
+  "ed_title": "Cím",
+  "ed_layout": "Elrendezés",
+  "ed_illustration": "Illusztráció megjelenítése",
+  "ed_illustration_theme": "Illusztráció téma",
+  "ed_zoom": "Részletek gomb",
+  "layout_diagram": "Diagram",
+  "layout_flows": "Folyamatok",
+  "layout_nodes": "Csomópontok",
+  "theme_auto": "Auto (HA téma)",
+  "theme_day": "Nappal",
+  "theme_night": "Éjszaka"
+};

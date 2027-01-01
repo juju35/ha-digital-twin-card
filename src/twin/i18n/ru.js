@@ -1,0 +1,21 @@
+export default {
+  "card_title": "Карта устройств",
+  "empty": "Нет узлов или потоков",
+  "active": "Активен",
+  "idle": "Ожидание",
+  "nodes_short": "узл.",
+  "flows_short": "пот.",
+  "zoom_in": "Показать полную карточку",
+  "zoom_out": "Вернуться к компактному виду",
+  "ed_title": "Заголовок",
+  "ed_layout": "Макет",
+  "ed_illustration": "Показать иллюстрацию",
+  "ed_illustration_theme": "Тема иллюстрации",
+  "ed_zoom": "Кнопка подробностей",
+  "layout_diagram": "Схема",
+  "layout_flows": "Потоки",
+  "layout_nodes": "Узлы",
+  "theme_auto": "Авто (тема HA)",
+  "theme_day": "День",
+  "theme_night": "Ночь"
+};

@@ -1,0 +1,7 @@
+{
+  "name": "Live Device Map Card",
+  "render_readme": true,
+  "filename": "digital-twin-card.js",
+  "content_in_root": false,
+  "homeassistant": "2024.8.0"
+}

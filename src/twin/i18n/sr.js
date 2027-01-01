@@ -1,0 +1,21 @@
+export default {
+  "card_title": "Мапа уређаја уживо",
+  "empty": "Нема чворова или токова",
+  "active": "Активан",
+  "idle": "Мирује",
+  "nodes_short": "чвор.",
+  "flows_short": "ток.",
+  "zoom_in": "Прикажи целу картицу",
+  "zoom_out": "Назад на сажети приказ",
+  "ed_title": "Наслов",
+  "ed_layout": "Распоред",
+  "ed_illustration": "Прикажи илустрацију",
+  "ed_illustration_theme": "Тема илустрације",
+  "ed_zoom": "Дугме за детаље",
+  "layout_diagram": "Дијаграм",
+  "layout_flows": "Токови",
+  "layout_nodes": "Чворови",
+  "theme_auto": "Ауто (HA тема)",
+  "theme_day": "Дан",
+  "theme_night": "Ноћ"
+};

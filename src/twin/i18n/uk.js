@@ -1,0 +1,21 @@
+export default {
+  "card_title": "Мапа пристроїв",
+  "empty": "Немає вузлів або потоків",
+  "active": "Активний",
+  "idle": "Очікування",
+  "nodes_short": "вузл.",
+  "flows_short": "пот.",
+  "zoom_in": "Показати повну картку",
+  "zoom_out": "Повернутися до компактного вигляду",
+  "ed_title": "Заголовок",
+  "ed_layout": "Макет",
+  "ed_illustration": "Показати ілюстрацію",
+  "ed_illustration_theme": "Тема ілюстрації",
+  "ed_zoom": "Кнопка деталей",
+  "layout_diagram": "Схема",
+  "layout_flows": "Потоки",
+  "layout_nodes": "Вузли",
+  "theme_auto": "Авто (тема HA)",
+  "theme_day": "День",
+  "theme_night": "Ніч"
+};

@@ -1,0 +1,21 @@
+export default {
+  "card_title": "Carte des flux",
+  "empty": "Aucun nœud ou flux configuré",
+  "active": "Actif",
+  "idle": "Inactif",
+  "nodes_short": "nœuds",
+  "flows_short": "flux",
+  "zoom_in": "Afficher la carte complète",
+  "zoom_out": "Revenir à la vue compacte",
+  "ed_title": "Titre",
+  "ed_layout": "Disposition",
+  "ed_illustration": "Afficher l’illustration",
+  "ed_illustration_theme": "Thème de l’illustration",
+  "ed_zoom": "Bouton de détails",
+  "layout_diagram": "Diagramme",
+  "layout_flows": "Flux",
+  "layout_nodes": "Nœuds",
+  "theme_auto": "Auto (thème HA)",
+  "theme_day": "Jour",
+  "theme_night": "Nuit"
+};

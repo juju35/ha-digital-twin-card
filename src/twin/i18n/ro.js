@@ -1,0 +1,21 @@
+export default {
+  "card_title": "Hartă dispozitive",
+  "empty": "Niciun nod sau flux",
+  "active": "Activ",
+  "idle": "Inactiv",
+  "nodes_short": "noduri",
+  "flows_short": "fluxuri",
+  "zoom_in": "Afișează cardul complet",
+  "zoom_out": "Înapoi la vizualizarea compactă",
+  "ed_title": "Titlu",
+  "ed_layout": "Aspect",
+  "ed_illustration": "Afișează ilustrația",
+  "ed_illustration_theme": "Tema ilustrației",
+  "ed_zoom": "Buton de detalii",
+  "layout_diagram": "Diagramă",
+  "layout_flows": "Fluxuri",
+  "layout_nodes": "Noduri",
+  "theme_auto": "Auto (temă HA)",
+  "theme_day": "Zi",
+  "theme_night": "Noapte"
+};
