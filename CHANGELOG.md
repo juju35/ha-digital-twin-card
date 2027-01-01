@@ -2,4 +2,9 @@
 
 ## 1.0.0 - 2026-12-31
 
-- Initial release with `diagram`, `flows`, and `nodes` layouts, `custom:digital-twin-mini-card`, visual editor, and 22-language i18n.
+### Features
+- **Digital Twin card (`custom:digital-twin-card`)** with three layouts: diagram (`diagram`), links (`flows`), devices (`nodes`).
+- **Digital Twin Mini card (`custom:digital-twin-mini-card`)**: the illustrated header alone, and a button that unfolds the full card.
+- **Live states** from any entity of Home Assistant.
+- **Automations lit while they run**, not merely while they are enabled.
+- **Visual editor** for both cards, light and dark themes, 22 languages.

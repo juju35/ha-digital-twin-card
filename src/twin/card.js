@@ -1,20 +1,12 @@
+import { CardBase, esc } from "./base.js";
 import { DT_ICONS, svgPath, twinScene, zoomButton } from "./scene.js";
 import { DT_CSS } from "./styles.js";
 import { normalizeConfig, resolveFlows, resolveNodes } from "./model.js";
-import { STRINGS } from "./i18n/strings.js";
 
-export const dtWords = (h) => STRINGS[h?.language] || STRINGS[h?.language?.split("-")[0]] || STRINGS.en;
+export class DigitalTwinCard extends CardBase {
+  static prefix = "tw";
+  static css = DT_CSS;
 
-export const esc = (v) =>
-  String(v ?? "")
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-
-let uidSeq = 0;
-
-export class DigitalTwinCard extends HTMLElement {
   static getStubConfig() {
     return {
       layout: "diagram",
@@ -34,73 +26,16 @@ export class DigitalTwinCard extends HTMLElement {
     return document.createElement("digital-twin-card-editor");
   }
 
-  constructor() {
-    super();
-    this.attachShadow({ mode: "open" });
-    this._uid = `dt${++uidSeq}`;
-    this._content = null;
-    this._hassSig = null;
-    this.open = false;
+  _normalize(config) {
+    return normalizeConfig(config);
   }
 
-  setConfig(config) {
-    this._config = normalizeConfig(config);
-    this._content = null;
-    if (this._config.zoom === false) this.open = false;
-    this._render();
-  }
-
-  set hass(hass) {
-    this._hass = hass;
-    if (!this._config) return;
-    const ids = [...(this._config.nodes || [])].map((x) => x.entity_id).filter(Boolean);
-    const sig = [hass?.language, Boolean(hass?.themes?.darkMode), ...ids.map((id) => hass?.states?.[id])];
-    if (this._hassSig && sig.length === this._hassSig.length && sig.every((v, i) => v === this._hassSig[i])) return;
-    this._hassSig = sig;
-    this._render();
-  }
-
-  get hass() {
-    return this._hass;
+  _watched() {
+    return this._config.nodes.map((n) => n.entity_id).filter(Boolean);
   }
 
   getCardSize() {
     return this.mini && !this.open ? 2 : 5;
-  }
-
-  connectedCallback() {
-    this._render();
-  }
-
-  disconnectedCallback() {
-  }
-
-  _fill(className, html) {
-    const content = `${className}\n${html}`;
-    if (content === this._content) return false;
-    this._content = content;
-    let card = this.shadowRoot.querySelector("ha-card");
-    if (!card) {
-      this.shadowRoot.innerHTML = `<style>${DT_CSS}</style><ha-card class="${className}">${html}</ha-card>`;
-      card = this.shadowRoot.querySelector("ha-card");
-      card.addEventListener("click", (ev) => {
-        const zoom = ev.target.closest(".zoom");
-        if (zoom) {
-          ev.stopPropagation();
-          this.open = !this.open;
-          this._render();
-          if (ev.detail === 0) this.shadowRoot.querySelector(".zoom")?.focus({ preventScroll: true });
-        }
-      });
-      return true;
-    }
-    card.className = className;
-    card.innerHTML = html;
-    return true;
-  }
-
-  _t(key) {
-    return dtWords(this._hass)[key] ?? STRINGS.en[key] ?? key;
   }
 
   _diagramBody(nodes, flows) {

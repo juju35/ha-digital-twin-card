@@ -2,13 +2,16 @@
 
 const LAYOUTS = new Set(["diagram", "flows", "nodes"]);
 
+const rows = (v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === "object") : []);
+
 export function resolveNodes(hass, config = {}) {
-  const raw = Array.isArray(config.nodes) ? config.nodes : [];
-  return raw.map((n, idx) => {
+  return rows(config.nodes).map((n, idx) => {
     const id = n.id || n.entity_id || `node-${idx}`;
     const st = n.entity_id ? hass?.states?.[n.entity_id] : null;
     const state = st ? st.state : n.state || "idle";
-    const active = state === "on" || state === "active" || state === "triggered";
+    // An automation or a script is « on » when it is enabled: it is active while it runs.
+    const runs = /^(automation|script)\./.test(n.entity_id || "");
+    const active = runs ? Number(st?.attributes?.current) > 0 : state === "on" || state === "active" || state === "triggered";
     return {
       id,
       name: n.name || st?.attributes?.friendly_name || id,
@@ -24,11 +27,10 @@ export function resolveNodes(hass, config = {}) {
 
 export function resolveFlows(nodes = [], config = {}) {
   const byId = new Map(nodes.map((n) => [n.id, n]));
-  const raw = Array.isArray(config.flows) ? config.flows : [];
-  return raw.map((f, idx) => {
+  return rows(config.flows).map((f, idx) => {
     const from = byId.get(f.from);
     const to = byId.get(f.to);
-    const active = Boolean(f.active || from?.active || to?.active);
+    const active = typeof f.active === "boolean" ? f.active : Boolean(from?.active || to?.active);
     return {
       id: f.id || `flow-${idx}`,
       from: from?.name || f.from || "Source",
@@ -53,7 +55,7 @@ export function normalizeConfig(config = {}) {
     illustration: config.illustration !== false,
     illustration_theme: theme,
     zoom: config.zoom !== false,
-    nodes: Array.isArray(config.nodes) ? config.nodes : [],
-    flows: Array.isArray(config.flows) ? config.flows : [],
+    nodes: rows(config.nodes),
+    flows: rows(config.flows),
   };
 }
