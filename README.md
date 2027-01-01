@@ -42,7 +42,7 @@ Watch commands and state changes travel between devices and automations on a liv
 ### Digital Twin Mini
 
 - The same header, alone, 90 px high
-- A detail button that unfolds the full card, and folds it back
+- A detail button that unfolds the full card, and folds it back, as does a click anywhere else
 
 ## Supported integrations
 
