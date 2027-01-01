@@ -28,6 +28,7 @@ Watch commands and state changes travel between devices and automations on a liv
 
 - **Live states** from any entity of Home Assistant
 - **Automations lit while they run**, not merely while they are enabled
+- The illustrated header shows the kinds of devices, wired to the house, in colour while one of their links is active
 - Visual editor for both cards
 - Light and dark themes
 - 22 languages, those of Home Assistant; English is used for the others

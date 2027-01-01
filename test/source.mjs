@@ -19,6 +19,7 @@ export {
   resolveFlows,
   normalizeConfig,
   twinScene,
+  deviceTypes,
   DT_CSS,
   STRINGS,
   DigitalTwinCard,

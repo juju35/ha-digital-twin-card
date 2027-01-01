@@ -3,6 +3,7 @@ import "./twin/i18n/strings.js";
 import "./twin/base.js";
 import "./twin/model.js";
 import "./twin/styles.js";
+import "./twin/scene-kit.js";
 import "./twin/scene.js";
 import "./twin/card.js";
 import "./twin/mini.js";

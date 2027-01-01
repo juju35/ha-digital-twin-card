@@ -1,7 +1,7 @@
 import { CardBase, esc } from "./base.js";
 import { DT_ICONS, svgPath, twinScene, zoomButton } from "./scene.js";
 import { DT_CSS } from "./styles.js";
-import { normalizeConfig, resolveFlows, resolveNodes } from "./model.js";
+import { deviceTypes, normalizeConfig, resolveFlows, resolveNodes } from "./model.js";
 
 export class DigitalTwinCard extends CardBase {
   static prefix = "tw";
@@ -99,7 +99,7 @@ export class DigitalTwinCard extends CardBase {
     const pillTxt = activeFlows > 0 ? `${activeFlows} ${this._t("active")}` : this._t("idle");
 
     const header = `<header class="banner${night ? " night" : ""}${cfg.illustration ? "" : " plain"} tone-${tone}">
-      ${cfg.illustration ? `${twinScene({ layout: cfg.layout, night, uid: this._uid })}<div class="scrim"></div>` : ""}
+      ${cfg.illustration ? `${twinScene({ night, uid: this._uid, types: deviceTypes(nodes, flows) })}<div class="scrim"></div>` : ""}
       <div class="head">
         <div class="badge">${svgPath(DT_ICONS.hub)}</div>
         <div class="titles">

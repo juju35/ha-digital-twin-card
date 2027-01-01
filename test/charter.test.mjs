@@ -35,12 +35,22 @@ test("charter: no filled buttons, 10 px tiles, 90 px banner, 40 px badge", () =>
   assert.ok(buttonTransparent && hoverTintOk && tileRadiusOk && bannerHeightOk && badgeSizeOk);
 });
 
-test("scenes render for all 3 layouts in day and night without round halos", () => {
-  for (const layout of ["diagram", "flows", "nodes"]) {
-    for (const night of [false, true]) {
-      const svg = twinScene({ layout, night, uid: "t1" });
-      assert.ok(svg.includes('viewBox="0 0 520 90"'));
-      assert.ok(!svg.includes("radialGradient"));
-    }
+test("the scene is drawn by day and by night, without round halos, and with ids of its own", () => {
+  for (const night of [false, true]) {
+    const svg = twinScene({ night, uid: "t1", ...{ types: [["light", true], ["sensor", false]] } });
+    assert.ok(svg.includes('viewBox="0 0 520 90"'));
+    assert.ok(!svg.includes("radialGradient"));
+    assert.ok(!/undefined|NaN|@/.test(svg));
+    assert.ok(svg.includes('id="t1-sky"') || svg.includes('id="t1sky"'));
+    assert.ok(!twinScene({ night, uid: "t2", ...{ types: [["light", true], ["sensor", false]] } }).includes('"t1'));
   }
+});
+
+test("the scene follows what the card knows", () => {
+  const scene = (types) => twinScene({ night: false, uid: "t1", types });
+  const dashed = (svg) => svg.split("stroke-dasharray").length - 1;
+  assert.equal(dashed(scene([["light", true], ["lock", false]])) - dashed(scene([["light", true], ["lock", true]])), 1);
+  const nodes = mod.resolveNodes({}, { nodes: [{ id: "a", entity_id: "light.a", state: "on" }, { id: "b", kind: "sensor" }, { id: "c" }] });
+  const flows = mod.resolveFlows(nodes, { flows: [{ from: "a", to: "b" }] });
+  assert.deepEqual(mod.deviceTypes(nodes, flows), [["light", true], ["sensor", true], ["device", false]]);
 });
