@@ -24,3 +24,11 @@ test("resolves nodes and flows from hass state", () => {
   assert.equal(flows[0].active, true);
   assert.equal(normalizeConfig({ layout: "bad" }).layout, "diagram");
 });
+
+test("a flow said idle stays idle, and an automation is active while it runs", () => {
+  const states = (current) => ({ states: { "automation.x": { state: "on", attributes: { current } } } });
+  const config = { nodes: [{ id: "a", entity_id: "automation.x" }], flows: [{ from: "a", to: "b", active: false }] };
+  assert.equal(resolveNodes(states(0), config)[0].active, false);
+  assert.equal(resolveNodes(states(1), config)[0].active, true);
+  assert.equal(resolveFlows(resolveNodes(states(1), config), config)[0].active, false);
+});
