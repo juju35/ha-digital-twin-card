@@ -2,16 +2,61 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { chromium } from "playwright";
 
+// The example of the README, with the states of its entities.
 const MOCK_CFG = {
-  nodes: [
-    { id: "pir", name: "Porch PIR", kind: "sensor", state: "on", x: 52, y: 28 },
-    { id: "scene", name: "Welcome Rule", kind: "automation", state: "triggered", x: 162, y: 60 },
-    { id: "lamp", name: "Entry Lamp", kind: "device", state: "on", x: 268, y: 28 },
+  "nodes": [
+    {
+      "id": "pir",
+      "name": "Porch PIR",
+      "kind": "sensor",
+      "entity_id": "binary_sensor.porch_motion",
+      "x": 52,
+      "y": 28
+    },
+    {
+      "id": "rule",
+      "name": "Welcome Rule",
+      "kind": "automation",
+      "entity_id": "automation.welcome",
+      "x": 162,
+      "y": 60
+    },
+    {
+      "id": "lamp",
+      "name": "Entry Lamp",
+      "entity_id": "light.entry",
+      "x": 268,
+      "y": 28
+    }
   ],
-  flows: [
-    { from: "pir", to: "scene", kind: "trigger", active: true },
-    { from: "scene", to: "lamp", kind: "turn_on", active: true },
-  ],
+  "flows": [
+    {
+      "from": "pir",
+      "to": "rule",
+      "kind": "trigger"
+    },
+    {
+      "from": "rule",
+      "to": "lamp",
+      "kind": "turn_on"
+    }
+  ]
+};
+const MOCK_STATES = {
+  "binary_sensor.porch_motion": {
+    "state": "on",
+    "attributes": {}
+  },
+  "automation.welcome": {
+    "state": "on",
+    "attributes": {
+      "current": 1
+    }
+  },
+  "light.entry": {
+    "state": "on",
+    "attributes": {}
+  }
 };
 
 mkdirSync("screenshots", { recursive: true });
@@ -36,6 +81,8 @@ try {
     });
   });
 
+  // The captures do not follow the calendar.
+  await page.clock.setFixedTime(new Date("2027-01-02T10:00:00"));
   await page.goto("https://twin.test/");
   await page.evaluate(() => {
     customElements.define(
@@ -60,14 +107,19 @@ try {
   for (const [name, tag, config] of shots) {
     for (const dark of [false, true]) {
       await page.evaluate(
-        async ({ tag, config, dark }) => {
+        async ({ tag, config, dark, states }) => {
           document.body.style.setProperty("--bg", dark ? "#11151b" : "#eef1f5");
           document.body.style.setProperty("--card-background-color", dark ? "#1c2128" : "#ffffff");
           document.body.style.setProperty("--primary-text-color", dark ? "#e6ebf2" : "#1c222b");
           document.body.style.setProperty("--secondary-text-color", dark ? "#9aa6b5" : "#5a6577");
           const el = document.createElement(tag);
           el.setConfig(config);
-          el.hass = { language: "en", states: {}, themes: { darkMode: dark } };
+          const hass = {
+            language: "en",
+            states,
+            themes: { darkMode: dark },
+          };
+          el.hass = hass;
           document.getElementById("root").replaceChildren(el);
           await new Promise((r) => setTimeout(r, 80));
           const freeze = (root) => {
@@ -79,7 +131,7 @@ try {
           };
           freeze(document);
         },
-        { tag, config, dark },
+        { tag, config, dark, states: MOCK_STATES },
       );
 
       const out = `screenshots/${name}${dark ? "-dark" : ""}.png`;
