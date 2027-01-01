@@ -136,6 +136,7 @@ flows:
 | `nodes` | both | — | **YAML only.** The devices and automations (see below) |
 | `flows` | both | — | **YAML only.** The links between them (see below) |
 | `illustration` | both | `true` | The illustrated header; `false` for a classic header with a round icon |
+| `animations` | both | `true` | Data runs along the wires of the devices at work, from the room to the device. `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 | `illustration_theme` | both | `auto` | `auto` (night with a dark theme, day with a light theme), `day` or `night` |
 | `zoom` | mini | `true` | Detail button at the top right: unfolds the full card and back (`false` removes it) |
 
@@ -159,6 +160,14 @@ flows:
 | `active` | Auto | `true` or `false`; without it, lit when one of its ends is |
 
 ## Screenshots
+
+### Animations
+
+Data runs along the wires of the devices at work:
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-digital-twin-card/main/screenshots/flows.gif" alt="data runs along the wires of the devices at work, light" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-digital-twin-card/main/screenshots/flows-dark.gif" alt="data runs along the wires of the devices at work, dark" width="380"> |
 
 ### Digital Twin
 

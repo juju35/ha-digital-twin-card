@@ -48,7 +48,7 @@ test("the scene is drawn by day and by night, without round halos, and with ids 
 
 test("the scene follows what the card knows", () => {
   const scene = (types) => twinScene({ night: false, uid: "t1", types });
-  const dashed = (svg) => svg.split("stroke-dasharray").length - 1;
+  const dashed = (svg) => svg.split('stroke-dasharray="2.4 2.4"').length - 1;
   assert.equal(dashed(scene([["light", true], ["lock", false]])) - dashed(scene([["light", true], ["lock", true]])), 1);
   const nodes = mod.resolveNodes({}, { nodes: [{ id: "a", entity_id: "light.a", state: "on" }, { id: "b", kind: "sensor" }, { id: "c" }] });
   const flows = mod.resolveFlows(nodes, { flows: [{ from: "a", to: "b" }] });
@@ -63,4 +63,9 @@ test("the ground bar keeps one plain colour: the veil behind the title stops abo
 test("the scene is never enlarged: on a wide card, its background goes on to the left", () => {
   assert.match(mod.DT_CSS, /\.banner \.scene \{[^}]*width: max\(100%, 520px\)/);
   assert.equal(distCode.includes("xMaxYMax slice"), false);
+});
+
+test("data only runs along the wires of the devices at work", () => {
+  const scene = (state) => twinScene({ night: false, uid: "t1", ...state });
+  assert.equal(scene({ types: [["light", true], ["lock", false]] }).split('class="data on0').length - 1, 3);
 });

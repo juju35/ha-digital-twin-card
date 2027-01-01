@@ -27,6 +27,7 @@ const SYMBOLS = {
   climate: ["#c9463a", "#ff8f80", () => rect(9.4, 4, 3.2, 9.4, "#", 1.6) + disc(11, 15, 3, "#")],
   device: ["#5a6b7b", "#b9c7d4", () => rect(5, 5.6, 12, 8, "#", 1.2) + line("M8 16.6H14M11 13.6V16.6", "#", 1.4)],
 };
+// The dots of the styles run along these wires (keyframes wire0 to wire3).
 const WIRES = ["M377 34V43H396V54", "M409 34V49H414V60", "M441 34V46H436V60", "M473 34V50H454V66"];
 const ENDS = [[396, 54], [414, 60], [436, 60], [454, 66]];
 
@@ -55,7 +56,7 @@ const drawTwin = ({ night, types }) => {
       const [x, y] = ENDS[i];
       const tile = rect(0.8, 1.2, 22, 22, "#1b2430", 5, 'opacity=".22"') + rect(0, 0, 22, 22, night ? "#25323c" : "#ffffff", 5) +
         rect(0.5, 0.5, 21, 21, colour, 4.6, `fill-opacity=".16" stroke="${colour}" stroke-width="1.2"`);
-      return line(WIRES[i], colour, 1.5, active ? "" : 'stroke-dasharray="2.4 2.4"') + place(366 + i * 32, 12, tile +
+      return line(WIRES[i], colour, 1.5, active ? "" : 'stroke-dasharray="2.4 2.4"') + (active ? times(3, (k) => disc(0, 0, 2, colour, `class="data on${i} d${k}"`)) : "") + place(366 + i * 32, 12, tile +
         icon().replaceAll('"#"', `"${colour}"`)) + disc(x, y, 2.6, "#ffffff") + disc(x, y, 1.9, colour);
     })
     .join("");
