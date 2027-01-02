@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Fixes
+- An automation or a script that is unavailable no longer lights its flows
+
 ## 1.1.0 - 2027-01-01
 
 ### Features
