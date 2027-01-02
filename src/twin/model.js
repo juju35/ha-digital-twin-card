@@ -30,7 +30,8 @@ export function resolveNodes(hass, config = {}) {
     const state = st ? st.state : n.state || "idle";
     // An automation or a script is « on » when it is enabled: it is active while it runs.
     const runs = /^(automation|script)\./.test(n.entity_id || "");
-    const active = runs ? Number(st?.attributes?.current) > 0 : state === "on" || state === "active" || state === "triggered";
+    const available = state !== "unavailable" && state !== "unknown";
+    const active = available && (runs ? Number(st?.attributes?.current) > 0 : state === "on" || state === "active" || state === "triggered");
     return {
       id,
       name: n.name || st?.attributes?.friendly_name || id,

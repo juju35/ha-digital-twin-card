@@ -32,3 +32,11 @@ test("a flow said idle stays idle, and an automation is active while it runs", (
   assert.equal(resolveNodes(states(1), config)[0].active, true);
   assert.equal(resolveFlows(resolveNodes(states(1), config), config)[0].active, false);
 });
+
+test("unavailable scripts with a stale run count cannot light a flow", () => {
+  const nodes = resolveNodes({ states: { "script.a": { state: "unavailable", attributes: { current: 1 } } } }, {
+    nodes: [{ entity_id: "script.a" }, { entity_id: "light.b" }],
+  });
+  assert.equal(resolveFlows(nodes, { flows: [{ from: "script.a", to: "light.b" }] })[0].active, false);
+  assert.equal(resolveNodes({}, { nodes: [{ state: "on" }] })[0].active, true);
+});
